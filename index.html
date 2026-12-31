@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Laddu! ✨ — From Thripura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Canvas for golden fireworks, sparkles & floating hearts -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sound & Audio Toggle (Floating) -->
+  <button id="sound-toggle" class="floating-audio" type="button" aria-label="Toggle chime sound" title="Toggle soft chime sound">
+    <span id="sound-icon">🔇</span>
+  </button>
+
+  <!-- =========================================================
+       STAGE 1: DIVINE LORD VENKATESWARA SWAMI OPENING & 3-2-1
+       ========================================================= -->
+  <section id="divine-opening" class="divine-screen" aria-label="Divine New Year Blessing">
+    <div class="divine-rays" aria-hidden="true"></div>
+    <div class="divine-particles" id="divine-particles" aria-hidden="true"></div>
+
+    <div class="divine-inner">
+      <div class="sanskrit-chant" aria-hidden="true">
+        <span class="namam-dot">✦</span>
+        Om Namo Venkatesaya
+        <span class="namam-dot">✦</span>
+      </div>
+
+      <div class="temple-frame">
+        <div class="halo-ring halo-outer" aria-hidden="true"></div>
+        <div class="halo-ring halo-inner" aria-hidden="true"></div>
+        <div class="arch-glow" aria-hidden="true"></div>
+
+        <!-- Lord Venkateswara Swami Divine Portrait -->
+        <div class="deity-image-wrap">
+          <img
+            id="deity-img"
+            src="images/venkateswara-swami.jpg"
+            alt="Lord Venkateswara Swami giving divine golden blessings"
+          />
+          <div class="deity-fallback" id="deity-fallback" aria-hidden="true">
+            <svg viewBox="0 0 200 240" width="100%" height="100%">
+              <defs>
+                <radialGradient id="goldAura" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#fff8d6" />
+                  <stop offset="45%" stop-color="#f5c451" />
+                  <stop offset="100%" stop-color="#5c1616" />
+                </radialGradient>
+              </defs>
+              <rect width="200" height="240" fill="url(#goldAura)" />
+              <!-- Subtle Tilak / Namam symbol -->
+              <path d="M76 58 Q100 135 124 58 L114 58 Q100 112 86 58 Z" fill="#fffdf5" />
+              <path d="M97 64 L103 64 L101.5 110 L98.5 110 Z" fill="#c81d25" />
+              <circle cx="100" cy="40" r="10" fill="#ffd966" />
+            </svg>
+          </div>
+          <div class="image-shimmer" aria-hidden="true"></div>
+        </div>
+
+        <!-- Decorative brass oil lamps (diyas) -->
+        <div class="diya diya-left" aria-hidden="true">
+          <div class="flame"></div>
+          <div class="diya-bowl"></div>
+        </div>
+        <div class="diya diya-right" aria-hidden="true">
+          <div class="flame"></div>
+          <div class="diya-bowl"></div>
+        </div>
+      </div>
+
+      <p class="divine-subtitle">
+        With the Divine Grace &amp; Golden Blessings of<br />
+        <strong>Sri Venkateswara Swamy</strong>
+      </p>
+
+      <!-- Countdown Overlay / Display -->
+      <div class="countdown-stage" id="countdown-stage" aria-live="polite">
+        <div id="countdown-prompt" class="countdown-prompt">
+          <span class="pulse-star">✨</span> Preparing your 2027 blessing, Laddu... <span class="pulse-star">✨</span>
+        </div>
+        <div id="countdown-number" class="countdown-number hidden">3</div>
+      </div>
+
+      <!-- New Year Reveal Panel (shown right after 3-2-1) -->
+      <div id="opening-reveal" class="opening-reveal hidden">
+        <div class="reveal-badge">✨ 2027 ✨</div>
+        <h1 class="reveal-title">Happy New Year 2027,<br /><span>Laddu!</span></h1>
+        <p class="reveal-sub">
+          May Lord Venkateswara Swami bless my dearest <strong>Yashna</strong> with endless joy,
+          peace, love &amp; golden moments all year long. 💛
+        </p>
+        <p class="reveal-from">— With all my love, your <strong>Thripura</strong></p>
+        <button id="enter-btn" class="gold-cta-btn" type="button">
+          Open Your Cute 2027 World <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="divine-controls" id="divine-controls">
+        <button id="start-now-btn" class="divine-ghost-btn" type="button">Start 3-2-1 Now ✨</button>
+        <button id="skip-btn" class="divine-ghost-btn subtle" type="button">Skip to Wishes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: CUTE, DREAMY NEW YEAR WEBSITE
+       ========================================================= -->
+  <main id="main-content" class="main-site hidden">
+    <!-- Floating Pastel Petals / Hearts Background -->
+    <div class="floating-bg" id="floating-bg" aria-hidden="true"></div>
+
+    <!-- Cute Sticky Pill Nav -->
+    <header class="cute-nav-wrap">
+      <nav class="cute-nav" aria-label="Main sections">
+        <a href="#wish" class="nav-link">Wish 💛</a>
+        <a href="#letter" class="nav-link">Letter 💌</a>
+        <a href="#nicknames" class="nav-link">365 Names 🥰</a>
+        <a href="#photos" class="nav-link">Photos 📸</a>
+        <a href="#surprise" class="nav-link nav-highlight">Surprise 🎁</a>
+        <button id="replay-btn" class="nav-replay" type="button" title="Replay Lord Venkateswara Swami opening">✨</button>
+      </nav>
+    </header>
+
+    <!-- HERO WISH SECTION -->
+    <section id="wish" class="section hero-section">
+      <div class="container">
+        <div class="blessing-pill">
+          <span>🙏</span> Om Namo Venkatesaya • Divine New Year 2027 <span>✨</span>
+        </div>
+
+        <h1 class="hero-title">
+          Happy New Year 2027,
+          <span class="script-accent">Laddu!</span>
+        </h1>
+        <p class="hero-subtitle">
+          A little piece of my heart made just for my favorite person,
+          <strong>Yaswanth</strong> — with endless love from your <strong>Thripura</strong> 💕
+        </p>
+
+        <!-- Featured Hero Photo Frame -->
+        <div class="hero-polaroid-wrap">
+          <div class="polaroid polaroid-hero">
+            <div class="washi-tape tape-top"></div>
+            <div class="photo-frame-inner ratio-wide">
+              <img src="photos/photo1.jpg" alt="Yaswanth hugging Thripura at the temple" class="user-photo" />
+            </div>
+            <div class="polaroid-caption">Blessed &amp; wrapped in your arms — Yashna &amp; Thripura 💛</div>
+          </div>
+          <div class="doodle doodle-heart-1" aria-hidden="true">💖</div>
+          <div class="doodle doodle-sparkle-1" aria-hidden="true">✨</div>
+          <div class="doodle doodle-heart-2" aria-hidden="true">🌷</div>
+        </div>
+
+        <!-- Our Cute Nickname Pairing Cards -->
+        <div class="pair-grid">
+          <div class="pair-card card-him">
+            <div class="pair-header">
+              <span class="pair-emoji">👑</span>
+              <h2>What I Call You</h2>
+              <span class="pair-who">Thripura → Yaswanth</span>
+            </div>
+            <div class="chip-group">
+              <button type="button" class="nick-chip" data-note="My #1 favorite name for you, starting Jan 1st with Yashna! 💛">Yashna</button>
+              <button type="button" class="nick-chip" data-note="Because you're the sweetest golden blessing in my life! 🍬">Laddu</button>
+              <button type="button" class="nick-chip" data-note="My softest, cutest, most adorable Gudduu! 🥰">Gudduu</button>
+              <button type="button" class="nick-chip" data-note="My tiny precious gem who owns my entire heart! ✨">Shuttumani</button>
+            </div>
+          </div>
+
+          <div class="pair-center-heart" aria-hidden="true">💞</div>
+
+          <div class="pair-card card-her">
+            <div class="pair-header">
+              <span class="pair-emoji">🎀</span>
+              <h2>What You Call Me</h2>
+              <span class="pair-who">Yaswanth → Thripura</span>
+            </div>
+            <div class="chip-group">
+              <button type="button" class="nick-chip pink" data-note="I melt every single time you call me your Laddu! 💗">Laddu</button>
+              <button type="button" class="nick-chip pink" data-note="Your Guddu is literally blushing just typing this! ☺️">Guddu</button>
+              <button type="button" class="nick-chip pink" data-note="The sweetest, safest word in the whole world — Nana! 🥺">Nana</button>
+              <button type="button" class="nick-chip pink" data-note="Makes me feel like your queen every single time! 👑">Sreemathigaru</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="chip-toast" class="chip-toast" aria-live="polite">Tap any nickname above for a tiny surprise note! ✨</p>
+      </div>
+    </section>
+
+    <!-- CUTE LOVE LETTER SECTION -->
+    <section id="letter" class="section letter-section">
+      <div class="container narrow">
+        <div class="letter-card">
+          <div class="wax-seal" aria-hidden="true">💌</div>
+          <div class="letter-top-date">January 1, 2027 • 12:00 AM</div>
+          <div class="letter-header-flex">
+            <div class="letter-avatar">
+              <img src="photos/photo4.jpg" alt="Cute cartoon version of us with a puppy" />
+            </div>
+            <h2 class="letter-greeting">My Dearest Yashna,</h2>
+          </div>
+          <div class="letter-body">
+            <p>
+              As this brand-new year begins with the divine blessings of
+              <strong>Lord Venkateswara Swami</strong>, my very first prayer is for you —
+              for your bright smile, your peaceful sleep, your big dreams, and every tiny
+              happiness your heart wishes for.
+            </p>
+            <p>
+              Thank you for being my <strong>Laddu</strong>, my <strong>Gudduu</strong>,
+              my sweet <strong>Shuttumani</strong>, and the warmest home I could ever ask for.
+              Every time you lovingly call me <em>Laddu, Guddu, Nana</em>, or
+              <em>Sreemathigaru</em>, my whole world feels softer, brighter, and so full of love.
+            </p>
+            <p>
+              I wish for 2027 to bring us a thousand cute memories, loud giggles, quiet hand-holds,
+              and endless reasons to thank God for bringing us together. No matter how many days pass,
+              you will always be my favorite story.
+            </p>
+          </div>
+          <div class="letter-sign">
+            <span>Happy New Year 2027, my love! 💛</span>
+            <p class="signature">Forever yours, Thripura</p>
+            <small>(Your Laddu • Guddu • Nana • Sreemathigaru)</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 365 NICKNAMES FOR EVERY DAY OF 2027 -->
+    <section id="nicknames" class="section nicknames-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">365 Days • 365 Names of Love</span>
+          <h2>One Cute Nickname For Every Day of 2027 🥰</h2>
+          <p>
+            Starting with <strong>Yashna</strong> on January 1st — swipe, search, or pick a random
+            day to see what I'm calling you all year long!
+          </p>
+        </div>
+
+        <!-- Spotlight Card -->
+        <div class="spotlight-card">
+          <div class="spotlight-sparkles" aria-hidden="true">✨</div>
+          <button id="prev-day-btn" class="spot-nav-btn" type="button" aria-label="Previous day">‹</button>
+
+          <div class="spotlight-center">
+            <div class="spotlight-meta">
+              <span id="spot-day-badge" class="day-pill">Day 1 of 365</span>
+              <span id="spot-date" class="spot-date">January 1, 2027</span>
+            </div>
+            <div id="spot-nickname" class="spot-nickname">Yashna</div>
+            <p id="spot-note" class="spot-note">
+              Happy New Year 2027, my one and only Yashna! May this entire year sparkle with love, health, and endless blessings from Lord Venkateswara Swami. 💛
+            </p>
+            <div class="spotlight-actions">
+              <button id="jan1-btn" class="mini-pill-btn" type="button">Jan 1 (Yashna) 👑</button>
+              <button id="random-day-btn" class="mini-pill-btn accent" type="button">Surprise Me! 🎲</button>
+            </div>
+          </div>
+
+          <button id="next-day-btn" class="spot-nav-btn" type="button" aria-label="Next day">›</button>
+        </div>
+
+        <!-- Month Filter & Search -->
+        <div class="nick-controls">
+          <div class="month-tabs" id="month-tabs" role="tablist" aria-label="Filter nicknames by month"></div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input id="nick-search" type="search" placeholder="Search a nickname (e.g. boo boo, cupcake, laddu)..." aria-label="Search nicknames" />
+          </div>
+        </div>
+
+        <div id="nick-count-info" class="nick-count-info"></div>
+
+        <!-- Nicknames Grid -->
+        <div id="nicknames-grid" class="nicknames-grid"></div>
+      </div>
+    </section>
+
+    <!-- CUTE PHOTO GALLERY -->
+    <section id="photos" class="section photos-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Our Little Scrapbook</span>
+          <h2>Sweet Moments With My Laddu 📸</h2>
+          <p>Every smile, every silly pose, every memory — tucked right here in my heart.</p>
+        </div>
+
+        <div class="polaroid-grid-real">
+          <div class="polaroid tilt-left">
+            <div class="washi-tape tape-pink"></div>
+            <div class="photo-frame-inner ratio-wide">
+              <img src="photos/photo2.jpg" alt="Yaswanth looking lovingly at Thripura" class="user-photo" />
+            </div>
+            <div class="polaroid-caption">The way you look at me, Yashna 🥹💛</div>
+          </div>
+
+          <div class="polaroid tilt-right">
+            <div class="washi-tape tape-gold"></div>
+            <div class="photo-frame-inner ratio-wide">
+              <img src="photos/photo3.jpg" alt="Cute travel moment together" class="user-photo" />
+            </div>
+            <div class="polaroid-caption">Even simple rides feel magical with you ✨</div>
+          </div>
+
+          <div class="polaroid tilt-slight-left polaroid-cartoon-card">
+            <div class="washi-tape tape-lavender"></div>
+            <div class="photo-frame-inner ratio-square">
+              <img src="photos/photo4.jpg" alt="Cute cartoon couple with a golden puppy" class="user-photo" />
+            </div>
+            <div class="polaroid-caption">Our adorable little dream world 🐶💕</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SECRET SURPRISE SECTION -->
+    <section id="surprise" class="section surprise-section">
+      <div class="container narrow">
+        <div class="section-heading">
+          <span class="kicker">Shhh... One Last Thing</span>
+          <h2>Wait, Yashna... I Have a Big Surprise! 🎁</h2>
+          <p>I made something super special just for the two of us to unlock together.</p>
+        </div>
+
+        <!-- Closed Gift Box State -->
+        <div id="gift-closed" class="gift-box-card" role="button" tabindex="0" aria-label="Tap to open your secret surprise">
+          <div class="gift-aura" aria-hidden="true"></div>
+          <div class="gift-wrap-visual" aria-hidden="true">
+            <div class="gift-bow">
+              <span class="bow-loop bow-l"></span>
+              <span class="bow-loop bow-r"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="gift-lid"></div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+            </div>
+          </div>
+          <h3>Tap To Unwrap Your Surprise! ✨</h3>
+          <p>Only Yaswanth &amp; Thripura are allowed inside 🤫💛</p>
+          <button id="unwrap-btn" class="pink-cta-btn" type="button">
+            Open My Secret Gift 🎁
+          </button>
+        </div>
+
+        <!-- Revealed Surprise Card -->
+        <div id="gift-opened" class="surprise-revealed hidden">
+          <div class="revealed-couple-badge">
+            <img src="photos/photo1.jpg" alt="Yaswanth and Thripura" />
+          </div>
+          <div class="revealed-crown" aria-hidden="true">✨👑✨</div>
+          <h3>A Secret Little World Just For Us Both!</h3>
+          <p class="revealed-desc">
+            I quietly built a magical little place filled with so many special things,
+            sweet surprises, and memories that only the two of us can open and see together!
+            Go step inside right now, my Laddu! 🥹💗
+          </p>
+
+          <a
+            href="https://yt-2027.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="surprise-link-btn"
+          >
+            Enter Our Secret Surprise <span aria-hidden="true">↗</span>
+          </a>
+
+          <div class="link-preview">https://yt-2027.vercel.app</div>
+
+          <!-- Secret Credentials Card -->
+          <div class="secret-keys-card">
+            <div class="keys-header">
+              <span>🔑</span> Your Secret Keys To Enter <span>🔐</span>
+            </div>
+
+            <div class="cred-row">
+              <div class="cred-label">Email</div>
+              <div class="cred-value-wrap">
+                <code id="cred-email" class="cred-value">jinkayaswanth650@gmail.com</code>
+                <button class="copy-btn" type="button" data-copy="jinkayaswanth650@gmail.com">Copy</button>
+              </div>
+            </div>
+
+            <div class="cred-row">
+              <div class="cred-label">Password</div>
+              <div class="cred-value-wrap">
+                <code id="cred-pw" class="cred-value">Yashu@jf1</code>
+                <button id="pw-toggle" class="icon-mini-btn" type="button" aria-label="Hide password" title="Hide or show password">🙈</button>
+                <button class="copy-btn" type="button" data-copy="Yashu@jf1">Copy</button>
+              </div>
+            </div>
+
+            <p class="keys-tip">
+              Just tap the link above, log in with these secret keys, and discover everything I made for us! 💛
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="cute-footer">
+      <div class="container">
+        <div class="footer-blessing">🙏 Om Namo Venkatesaya 🙏</div>
+        <p>Made with infinite love, sparkles &amp; prayers by <strong>Thripura</strong> for <strong>Yaswanth</strong></p>
+        <p class="footer-names">My Yashna • Laddu • Gudduu • Shuttumani — Happy New Year 2027! 💕</p>
+        <button id="footer-replay-btn" class="footer-replay" type="button">
+          Watch Divine 3-2-1 Blessing Again ✨
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Nickname Detail Modal -->
+  <div id="nick-modal" class="nick-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-nickname">
+    <div class="nick-modal-backdrop" id="modal-backdrop"></div>
+    <div class="nick-modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close">×</button>
+      <div id="modal-day-pill" class="day-pill">Day 1 of 365</div>
+      <div id="modal-date" class="modal-date">January 1, 2027</div>
+      <h3 id="modal-nickname" class="modal-nickname">Yashna</h3>
+      <p id="modal-note" class="modal-note"></p>
+      <div class="modal-hearts" aria-hidden="true">💛 💗 ✨</div>
+    </div>
+  </div>
+
+  <script src="nicknames.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
